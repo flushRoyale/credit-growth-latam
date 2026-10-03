@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Plan: Does Access to Credit Drive Economic Growth? (USA vs.
+Latin America)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+  /* Styling for the HTML renders of this project's Markdown documents.
+     Matches the chart styling in econ_style.py: The Economist's red flag and
+     ink, a condensed sans for headings, and rules instead of boxes. */
+  :root {
+    --ink: #121212;
+    --ink-soft: #5a5a5a;
+    --rule: #d9d9d9;
+    --surface: #ffffff;
+    --accent: #e3120b;   /* Economist red */
+    --blue: #006ba2;
+    --code-bg: #f4f4f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f2f2f0;
+      --ink-soft: #b4b3ad;
+      --rule: #3a3a38;
+      --surface: #1a1a19;
+      --accent: #ff4b45;
+      --blue: #3987e5;
+      --code-bg: #262625;
+    }
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+    max-width: 46rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.02rem;
+    line-height: 1.62;
+  }
+
+  /* The red flag, as on the charts. */
+  body::before {
+    content: "";
+    display: block;
+    width: 3.4rem;
+    height: 0.62rem;
+    background: var(--accent);
+    margin-bottom: 1.6rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  h1 { font-size: 2.05rem; margin: 0 0 1.6rem; letter-spacing: -0.01em; }
+  /* No rule on h2: the source Markdown already separates sections with `---`,
+     and a border here would draw a second line right beside it. */
+  h2 { font-size: 1.4rem; margin: 2.2rem 0 0.9rem; }
+  h3 { font-size: 1.12rem; margin: 1.9rem 0 0.6rem; }
+
+  p { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+  li { margin-bottom: 0.4rem; }
+  li > ul, li > ol { margin-top: 0.4rem; }
+  strong { font-weight: 700; }
+
+  a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--code-bg);
+    padding: 0.12em 0.35em;
+    border-radius: 3px;
+  }
+  pre { background: var(--code-bg); padding: 1rem; overflow-x: auto; border-radius: 4px; }
+  pre code { background: none; padding: 0; }
+
+  table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); }
+  th { font-family: "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif; }
+
+  /* Display equations scroll rather than spill past the text column. The
+     regression model is wider than any sensible measure, and MathJax 3 cannot
+     line-break display math, so the container scrolls and the type is set a
+     little smaller to reduce how far. */
+  .math.display,
+  mjx-container[display="true"] {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.35rem 0;
+  }
+  mjx-container[display="true"] { font-size: 0.95em !important; }
+
+  @media (max-width: 34rem) {
+    body { padding: 1.75rem 1rem 3.5rem; font-size: 0.98rem; }
+    h1 { font-size: 1.65rem; }
+  }
+  </style>
+  <script>
+  // MathJax 4 can line-break display equations that are wider than the text
+  // column; MathJax 3 could not, and left the regression model clipped at the
+  // right edge with only a horizontal scrollbar to reveal the rest.
+  window.MathJax = {
+    chtml: { displayOverflow: 'linebreak', linebreaks: { inline: true } }
+  };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<h1
+id="plan-does-access-to-credit-drive-economic-growth-usa-vs.-latin-america">Plan:
+Does Access to Credit Drive Economic Growth? (USA vs. Latin
+America)</h1>
+<h2 id="research-question-expected-findings">1. Research Question &amp;
+Expected Findings</h2>
+<ul>
+<li><strong>Primary Question:</strong> Does access to private credit
+drive overall economic growth, and does this growth relationship differ
+between the United States and Latin America (LatAm)?</li>
+<li><strong>Expected Findings:</strong>
+<ul>
+<li>Credit growth does not unconditionally generate long-term economic
+wealth.</li>
+<li>In Latin America, where financial deepening is lower, marginal
+expansion of business credit is expected to yield higher growth by
+financing productive capital investment.</li>
+<li>In mature financial systems like the USA, credit expansion is
+increasingly skewed toward consumer and personal debt, which yields
+lower long-term productivity returns.</li>
+</ul></li>
+<li><strong>Classification Challenge &amp; Nuance:</strong> Standard
+macro data aggregates all private credit together. However, personal
+vs. business credit carries different wealth-generating potential—and
+dual-use assets complicate this further (for example, a vehicle
+purchased on credit can be a personal consumption asset or a business
+capital asset such as a taxi or delivery vehicle).</li>
+</ul>
+<hr />
+<h2 id="data-sources-api-endpoint-specifications">2. Data Sources &amp;
+API Endpoint Specifications</h2>
+<ul>
+<li><strong>API Provider:</strong> World Bank Indicators V2 API (<a
+href="https://api.worldbank.org/v2/"
+class="uri">https://api.worldbank.org/v2/</a>)</li>
+<li><strong>Python Package:</strong> <code>requests</code> and
+<code>pandas</code> (no API key required for World Bank API).</li>
+<li><strong>Geographic Coverage:</strong>
+<ul>
+<li><strong>USA:</strong> United States (<code>USA</code>)</li>
+<li><strong>LatAm Representative Economies:</strong> Argentina
+(<code>ARG</code>), Brazil (<code>BRA</code>), Chile (<code>CHL</code>),
+Colombia (<code>COL</code>), Mexico (<code>MEX</code>), Peru
+(<code>PER</code>), plus the regional aggregate Latin America &amp;
+Caribbean (<code>LCN</code>).</li>
+</ul></li>
+<li><strong>World Bank Series Codes:</strong>
+<ol type="1">
+<li><code>FS.AST.PRVT.GD.ZS</code>: Domestic Credit to Private Sector (%
+of GDP)</li>
+<li><code>NY.GDP.PCAP.KD.ZG</code>: Real GDP Per Capita Growth (Annual
+%)</li>
+<li><code>NY.GDP.PCAP.KD</code>: Real GDP Per Capita (Constant 2015
+US$)</li>
+<li><code>SP.POP.TOTL</code>: Total Population (used for
+population-weighted regional aggregation)</li>
+</ol></li>
+</ul>
+<hr />
+<h2 id="data-cleaning-transformation-pipeline">3. Data Cleaning &amp;
+Transformation Pipeline</h2>
+<ol type="1">
+<li><p><strong>Time Horizon:</strong> Filter observations for the period
+<code>1990</code> through <code>2023</code> to evaluate multi-decade
+credit deepening.</p></li>
+<li><p><strong>Missing Data Handling:</strong> Drop country-year pairs
+with missing credit or GDP indicators; forward-fill brief gaps (<span
+class="math inline">\(\le 2\)</span> years) where appropriate.</p></li>
+<li><p><strong>Population-Weighted Aggregation for LatAm:</strong></p>
+<ul>
+<li>Calculate population-weighted averages for Latin American metrics to
+ensure small countries do not disproportionately bias regional
+comparisons against the USA:</li>
+</ul>
+<p><span class="math display">\[\text{LatAm Credit Ratio}_t =
+\frac{\sum_{i} \left(\text{Credit/GDP}_{i,t} \times
+\text{Population}_{i,t}\right)}{\sum_{i}
+\text{Population}_{i,t}}\]</span></p></li>
+<li><p><strong>Calculations &amp; Transformations:</strong></p>
+<ul>
+<li><strong>Credit Expansion Rate (<span class="math inline">\(\Delta
+\text{Credit/GDP}_t\)</span>):</strong> First-difference of private
+credit as a percentage of GDP (<span
+class="math inline">\(\text{Credit/GDP}_t -
+\text{Credit/GDP}_{t-1}\)</span>).</li>
+<li><strong>Lagged Credit Ratio (<span
+class="math inline">\(\text{Credit/GDP}_{t-1}\)</span>):</strong> Lagged
+by 1 year to reduce endogeneity and reverse causality (where high GDP
+growth generates credit demand).</li>
+<li><strong>5-Year Rolling Averages:</strong> Smooth out short-term
+business cycle volatility for structural comparison.</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="visualizations-empirical-economic-models">4. Visualizations
+&amp; Empirical Economic Models</h2>
+<h3 id="comparative-visualizations">Comparative Visualizations</h3>
+<ul>
+<li><strong>Chart 1 (Time-Series Trajectory):</strong> Dual-axis line
+plot comparing Private Credit (% of GDP) and Real GDP Per Capita Growth
+from 1990 to 2023 between the USA and LatAm.</li>
+<li><strong>Chart 2 (Growth vs. Credit Scatter &amp;
+Trendlines):</strong> Scatter plot of Annual Change in Credit-to-GDP
+(<span class="math inline">\(\Delta \text{Credit/GDP}\)</span>) vs. Real
+GDP Per Capita Growth, with separate Ordinary Least Squares (OLS)
+regression trendlines for the USA vs. LatAm.</li>
+</ul>
+<h3 id="statistical-test-economic-model">Statistical Test &amp; Economic
+Model</h3>
+<p>Run an OLS panel/time-series regression model to estimate the
+elasticity of GDP per capita growth with respect to credit depth and
+credit expansion:</p>
+<p><span class="math display">\[\text{GDP Growth}_{i,t} = \alpha +
+\beta_1 (\text{Credit/GDP}_{i,t-1}) + \beta_2 (\Delta
+\text{Credit/GDP}_{i,t}) + \beta_3 (\text{LatAm Dummy}) + \beta_4
+(\Delta \text{Credit/GDP}_{i,t} \times \text{LatAm Dummy}) +
+\epsilon_{i,t}\]</span></p>
+<ul>
+<li><strong><span class="math inline">\(\beta_2\)</span>:</strong>
+Measures the growth effect of credit expansion in the baseline economy
+(USA).</li>
+<li><strong><span class="math inline">\(\beta_4\)</span> (Interaction
+Term):</strong> Tests whether the marginal impact of credit expansion on
+growth is significantly higher or lower in Latin America compared to the
+USA.</li>
+</ul>
+<hr />
+<h2 id="evaluation-criteria-support-vs.-contradiction">5. Evaluation
+Criteria (Support vs. Contradiction)</h2>
+<ul>
+<li><strong>Supports Expectation:</strong>
+<ul>
+<li><span class="math inline">\(\beta_2\)</span> is near zero or
+statistically insignificant for the USA, while <span
+class="math inline">\(\beta_4\)</span> is positive and statistically
+significant (<span class="math inline">\(p &lt; 0.05\)</span>), showing
+that credit expansion drives greater growth in developing LatAm markets
+than in mature US markets.</li>
+<li>Scatter plot reveals diminishing returns to credit growth at higher
+baseline debt levels.</li>
+</ul></li>
+<li><strong>Contradicts Expectation:</strong>
+<ul>
+<li><span class="math inline">\(\beta_2\)</span> is strongly positive
+and equal across both regions, showing that debt unconditionally drives
+GDP growth regardless of the country’s development stage or debt
+composition.</li>
+</ul></li>
+</ul>
+</body>
+</html>

@@ -16,6 +16,7 @@ discussion in [`results.md`](results.md).
 | File | What it is |
 |---|---|
 | [`plan.md`](plan.md) | The research design, written before the data was pulled |
+| [`plan.html`](plan.html) | The same plan as a styled standalone web page |
 | [`credit_growth.ipynb`](credit_growth.ipynb) | The analysis end to end: API pull, cleaning, charts, conclusion |
 | [`analysis.py`](analysis.py) | The pipeline as importable functions — the notebook calls these |
 | [`econ_style.py`](econ_style.py) | Chart styling in the house style of *The Economist* |
@@ -45,6 +46,14 @@ cp .env.example .env          # optional: the World Bank API needs no key
 
 .venv/bin/jupyter notebook credit_growth.ipynb   # the notebook, top to bottom
 .venv/bin/python analysis.py                     # or the same pipeline as a script
+```
+
+To regenerate the HTML renders of the Markdown documents (needs
+[pandoc](https://pandoc.org)):
+
+```bash
+./build_html.sh              # plan.md -> plan.html
+./build_html.sh results.md   # or any other Markdown file
 ```
 
 ## Credentials

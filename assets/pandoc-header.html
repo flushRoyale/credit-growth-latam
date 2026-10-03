@@ -1,0 +1,110 @@
+<style>
+/* Styling for the HTML renders of this project's Markdown documents.
+   Matches the chart styling in econ_style.py: The Economist's red flag and
+   ink, a condensed sans for headings, and rules instead of boxes. */
+:root {
+  --ink: #121212;
+  --ink-soft: #5a5a5a;
+  --rule: #d9d9d9;
+  --surface: #ffffff;
+  --accent: #e3120b;   /* Economist red */
+  --blue: #006ba2;
+  --code-bg: #f4f4f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f2f2f0;
+    --ink-soft: #b4b3ad;
+    --rule: #3a3a38;
+    --surface: #1a1a19;
+    --accent: #ff4b45;
+    --blue: #3987e5;
+    --code-bg: #262625;
+  }
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 5rem;
+  max-width: 46rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  line-height: 1.62;
+}
+
+/* The red flag, as on the charts. */
+body::before {
+  content: "";
+  display: block;
+  width: 3.4rem;
+  height: 0.62rem;
+  background: var(--accent);
+  margin-bottom: 1.6rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.2;
+  font-weight: 700;
+}
+h1 { font-size: 2.05rem; margin: 0 0 1.6rem; letter-spacing: -0.01em; }
+/* No rule on h2: the source Markdown already separates sections with `---`,
+   and a border here would draw a second line right beside it. */
+h2 { font-size: 1.4rem; margin: 2.2rem 0 0.9rem; }
+h3 { font-size: 1.12rem; margin: 1.9rem 0 0.6rem; }
+
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin-bottom: 0.4rem; }
+li > ul, li > ol { margin-top: 0.4rem; }
+strong { font-weight: 700; }
+
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+}
+pre { background: var(--code-bg); padding: 1rem; overflow-x: auto; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 1.2rem 0; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); }
+th { font-family: "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif; }
+
+/* Display equations scroll rather than spill past the text column. The
+   regression model is wider than any sensible measure, and MathJax 3 cannot
+   line-break display math, so the container scrolls and the type is set a
+   little smaller to reduce how far. */
+.math.display,
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+mjx-container[display="true"] { font-size: 0.95em !important; }
+
+@media (max-width: 34rem) {
+  body { padding: 1.75rem 1rem 3.5rem; font-size: 0.98rem; }
+  h1 { font-size: 1.65rem; }
+}
+</style>
+<script>
+// MathJax 4 can line-break display equations that are wider than the text
+// column; MathJax 3 could not, and left the regression model clipped at the
+// right edge with only a horizontal scrollbar to reveal the rest.
+window.MathJax = {
+  chtml: { displayOverflow: 'linebreak', linebreaks: { inline: true } }
+};
+</script>
